@@ -117,6 +117,8 @@ details.fold>summary{display:none}
 .stub button:hover,.stub a.btn:hover{filter:brightness(1.1)}
 .stub a.btn{margin-top:8px;height:44px;border-radius:10px;background:var(--sky);color:#fff;font-weight:700;display:grid;place-items:center;text-decoration:none}
 .day.none .b{background:var(--line)}
+.calmsg{margin:auto;color:var(--mute);text-align:center}
+.empty a.btn2{display:inline-flex;align-items:center;min-height:44px;margin:12px 0;padding:0 18px;border-radius:10px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
 .empty{background:var(--paper);border-radius:16px;padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
 .alert{background:var(--sky);color:#fff}
 .alert .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -292,12 +294,13 @@ function trip(){
 function empty(msg){$("list").innerHTML=`<div class="empty">${msg}</div>`;$("count").textContent="";["sPrice","sTime","sBest"].forEach(i=>$(i).textContent="—")}
 function search(){
   const t=trip();st.t=t;
-  if(!t.ok){$("bars").innerHTML="";$("calBest").textContent="";empty("Choisissez deux villes différentes dans la liste (par exemple « Paris » et « Douala »). Vous pouvez aussi taper un pays : « Cameroun », « Japon »….");return}
+  if(!t.ok){$("calT").textContent="Prix jour par jour";$("bars").innerHTML="";$("calBest").textContent="";empty("Choisissez deux villes différentes dans la liste (par exemple « Paris » et « Douala »). Vous pouvez aussi taper un pays : « Cameroun », « Japon »….");return}
   $("alertTxt").textContent=`Recevez un email dès que le prix ${t.a[0]} → ${t.b[0]} baisse.`;
   if(!hasRoute(t.a,t.b)){
-    $("bars").innerHTML="";$("calBest").textContent="";
+    $("calT").textContent=`${t.a[0]} → ${t.b[0]}`;$("calBest").textContent="";
+    $("bars").innerHTML=`<p class="calmsg">Pas encore de calendrier des prix pour ce trajet.</p>`;
     const dests=Object.keys(DATA.routes).filter(k=>k.startsWith(t.a[1]+"-")).map(k=>name(k.slice(4)));
-    empty(`Nous ne suivons pas encore le trajet ${esc(t.a[0])} → ${esc(t.b[0])}.`+(dests.length?`<br>Au départ de ${esc(t.a[0])}, nous avons les prix pour : ${dests.map(esc).join(", ")}.`:""));
+    empty(`Nous n'avons pas encore de prix enregistrés pour ${esc(t.a[0])} → ${esc(t.b[0])}.<br><a class="btn2" href="${esc(bookUrl())}" target="_blank" rel="noopener sponsored">Chercher ce trajet sur Aviasales</a>`+(dests.length?`<br>Au départ de ${esc(t.a[0])}, nous avons déjà les prix pour : ${dests.map(esc).join(", ")}.`:""));
     return;
   }
   const d1=$("d1").value,d2=$("d2").value;
@@ -311,7 +314,7 @@ function search(){
   const best=calendar();
   if(!fl.length&&st.auto&&best){st.auto=false;const gap=$("d2").value?(parse($("d2").value)-parse($("d1").value))/864e5:7;$("d1").value=ymd(best.d);$("d2").value=ymd(addD(best.d,Math.max(1,Math.round(gap))));return search()}
   st.auto=false;
-  if(!fl.length){empty("Aucun prix connu pour ce jour. Choisissez dans le calendrier un jour qui affiche un prix.");return}
+  if(!fl.length){empty(`Aucun prix enregistré pour ce jour. Choisissez dans le calendrier un jour qui affiche un prix, ou <a class="btn2" href="${esc(bookUrl())}" target="_blank" rel="noopener sponsored">cherchez ces dates sur Aviasales</a>`);return}
   const ps=fl.map(f=>f.price),lo=Math.floor(Math.min(...ps)),hi=Math.ceil(Math.max(...ps));
   const r=$("fMax");r.min=lo;r.max=hi;if(!st.maxSet)r.value=hi;else r.value=Math.min(Math.max(+r.value,lo),hi);
   $("fAir").innerHTML=[...new Set(fl.map(f=>f.al[0]))].map(n=>`<label class="chk"><input type="checkbox" data-al="${esc(n)}" checked> ${esc(n)}</label>`).join("");

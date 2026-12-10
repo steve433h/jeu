@@ -14,9 +14,9 @@ const PAIRES = [
   ["MRS","ALG"],["MRS","TUN"],["MRS","CMN"],
   ["BRU","DLA"],["BRU","ABJ"],["BRU","DKR"],["GVA","LIS"],
   // Cameroun depuis d'autres villes
-  ["BRU","YAO"],["LYS","DLA"],["LYS","YAO"],["MRS","DLA"],["GVA","DLA"],["IST","DLA"],["IST","YAO"],["ADD","DLA"],["DLA","YAO"],["DLA","ABJ"],["DLA","LOS"],["DLA","LBV"],["DLA","FIH"],["YMQ","DLA"],
+  ["BRU","YAO"],["LYS","DLA"],["LYS","YAO"],["MRS","DLA"],["GVA","DLA"],["IST","DLA"],["IST","YAO"],["ADD","DLA"],["DLA","YAO"],["DLA","ABJ"],["DLA","LOS"],["DLA","LBV"],["DLA","FIH"],["YMQ","DLA"],["YMQ","YAO"],["YTO","DLA"],["NYC","DLA"],
   // Japon depuis d'autres villes
-  ["LYS","TYO"],["BRU","TYO"],["GVA","TYO"],["LON","TYO"],["AMS","TYO"],["NYC","TYO"],["BKK","TYO"],["SEL","TYO"],["DXB","TYO"],["BRU","OSA"],["SEL","OSA"],["TYO","OSA"],
+  ["LYS","TYO"],["BRU","TYO"],["GVA","TYO"],["LON","TYO"],["AMS","TYO"],["NYC","TYO"],["BKK","TYO"],["SEL","TYO"],["DXB","TYO"],["YMQ","TYO"],["BRU","OSA"],["SEL","OSA"],["TYO","OSA"],
   // Autres grandes liaisons
   ["BRU","NYC"],["LON","NYC"],["MAD","BOG"],["MAD","LIM"],["LIS","SAO"],["LYS","PTP"],["LYS","RUN"],["MRS","RUN"],
 ];
