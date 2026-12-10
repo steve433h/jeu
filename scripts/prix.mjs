@@ -8,10 +8,17 @@ if (!TOKEN) { console.error("TRAVELPAYOUTS_TOKEN manquant"); process.exit(1); }
 // Trajets suivis (codes ville IATA). Chaque paire est récupérée dans les deux sens.
 const PAIRES = [
   ...["LYS","MRS","NCE","TLS","BOD","NTE","BRU","GVA","LON","LIS","MAD","BCN","ROM","BER","AMS",
-      "CMN","TUN","ALG","DKR","ABJ","DLA","YMQ","NYC","DXB","BKK"].map(d => ["PAR", d]),
+      "CMN","TUN","ALG","DKR","ABJ","DLA","YMQ","NYC","DXB","BKK",
+      "YAO","TYO","OSA","LBV","FIH","LOS","COO","LFW","BKO","RAK","CAI","ADD","NBO","JNB","CPT","TNR","MRU","RUN","IST","ATH","DOH","DEL","BOM","BJS","SHA","HKG","SEL","SIN","DPS","HAN","SGN","SYD","LAX","MIA","YTO","MEX","CUN","SAO","RIO","BUE","BOG","LIM","PTP","FDF","PUJ"].map(d => ["PAR", d]),
   ["LYS","LIS"],["LYS","BCN"],["LYS","CMN"],["LYS","ALG"],["LYS","TUN"],
   ["MRS","ALG"],["MRS","TUN"],["MRS","CMN"],
   ["BRU","DLA"],["BRU","ABJ"],["BRU","DKR"],["GVA","LIS"],
+  // Cameroun depuis d'autres villes
+  ["BRU","YAO"],["LYS","DLA"],["LYS","YAO"],["MRS","DLA"],["GVA","DLA"],["IST","DLA"],["IST","YAO"],["ADD","DLA"],["DLA","YAO"],["DLA","ABJ"],["DLA","LOS"],["DLA","LBV"],["DLA","FIH"],["YMQ","DLA"],
+  // Japon depuis d'autres villes
+  ["LYS","TYO"],["BRU","TYO"],["GVA","TYO"],["LON","TYO"],["AMS","TYO"],["NYC","TYO"],["BKK","TYO"],["SEL","TYO"],["DXB","TYO"],["BRU","OSA"],["SEL","OSA"],["TYO","OSA"],
+  // Autres grandes liaisons
+  ["BRU","NYC"],["LON","NYC"],["MAD","BOG"],["MAD","LIM"],["LIS","SAO"],["LYS","PTP"],["LYS","RUN"],["MRS","RUN"],
 ];
 const MOIS = 3;
 
