@@ -8,9 +8,9 @@ if (!TOKEN) { console.error("TRAVELPAYOUTS_TOKEN manquant"); process.exit(1); }
 // Trajets suivis (codes ville IATA). Chaque paire est récupérée dans les deux sens.
 const PAIRES = [
   ...["LYS","MRS","NCE","TLS","BOD","NTE","BRU","GVA","LON","LIS","MAD","BCN","ROM","BER","AMS",
-      "CAS","TUN","ALG","DKR","ABJ","DLA","YMQ","NYC","DXB","BKK"].map(d => ["PAR", d]),
-  ["LYS","LIS"],["LYS","BCN"],["LYS","CAS"],["LYS","ALG"],["LYS","TUN"],
-  ["MRS","ALG"],["MRS","TUN"],["MRS","CAS"],
+      "CMN","TUN","ALG","DKR","ABJ","DLA","YMQ","NYC","DXB","BKK"].map(d => ["PAR", d]),
+  ["LYS","LIS"],["LYS","BCN"],["LYS","CMN"],["LYS","ALG"],["LYS","TUN"],
+  ["MRS","ALG"],["MRS","TUN"],["MRS","CMN"],
   ["BRU","DLA"],["BRU","ABJ"],["BRU","DKR"],["GVA","LIS"],
 ];
 const MOIS = 3;
