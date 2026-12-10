@@ -41,7 +41,7 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .hero{background:linear-gradient(180deg,var(--sky),var(--sky2));color:#fff;padding-top:clamp(20px,3vw,40px)}
 h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .hero p{margin:0 0 22px;opacity:.92;max-width:60ch}
-form.search{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1.3fr) 44px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:end;box-shadow:0 10px 30px rgba(5,20,60,.25)}
+form.search{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1.7fr) 44px minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:end;box-shadow:0 10px 30px rgba(5,20,60,.25)}
 .f label{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:0 0 4px 4px}
 input,select{font:inherit;font-size:16px;width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:3px solid var(--sky2);outline-offset:1px}
@@ -155,9 +155,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <button type="button" id="tA" aria-pressed="false">Aller simple</button>
   </div>
   <form class="search" id="search" autocomplete="off">
-    <div class="f from"><label for="from">Départ</label><input id="from" list="cities" value="Paris (PAR)"></div>
+    <div class="f from"><label for="from">Départ</label><input id="from" list="cities" value="Paris, France (PAR)"></div>
     <button type="button" class="swap" id="swap" aria-label="Inverser départ et arrivée">⇄</button>
-    <div class="f to"><label for="to">Arrivée</label><input id="to" list="cities" value="Lisbonne (LIS)"></div>
+    <div class="f to"><label for="to">Arrivée</label><input id="to" list="cities" value="Lisbonne, Portugal (LIS)"></div>
     <div class="f dt d1"><label for="d1">Aller</label><input id="d1" type="date"></div>
     <div class="f dt d2"><label for="d2">Retour</label><input id="d2" type="date"></div>
     <div class="f px"><label for="pax">Passagers</label><select id="pax"><option value="1">1 adulte</option><option value="2">2 adultes</option><option value="3">3 adultes</option><option value="4">4 adultes</option><option value="5">5 adultes</option><option value="6">6 adultes</option></select></div>
@@ -218,7 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <script>
 {
-const C=[["Paris","PAR",48.86,2.35],["Lyon","LYS",45.73,5.08],["Marseille","MRS",43.44,5.22],["Nice","NCE",43.66,7.22],["Toulouse","TLS",43.63,1.37],["Bordeaux","BOD",44.83,-.72],["Nantes","NTE",47.16,-1.61],["Bruxelles","BRU",50.9,4.48],["Genève","GVA",46.24,6.11],["Londres","LON",51.47,-.45],["Lisbonne","LIS",38.77,-9.13],["Madrid","MAD",40.47,-3.56],["Barcelone","BCN",41.3,2.08],["Rome","ROM",41.8,12.25],["Berlin","BER",52.36,13.5],["Amsterdam","AMS",52.31,4.76],["Casablanca","CMN",33.37,-7.59],["Tunis","TUN",36.85,10.23],["Alger","ALG",36.69,3.21],["Dakar","DKR",14.67,-17.07],["Abidjan","ABJ",5.26,-3.93],["Douala","DLA",4.01,9.72],["Montréal","YMQ",45.47,-73.74],["New York","NYC",40.64,-73.78],["Dubaï","DXB",25.25,55.36],["Bangkok","BKK",13.69,100.75],["Yaoundé","YAO",3.72,11.55],["Tokyo","TYO",35.55,139.78],["Osaka","OSA",34.43,135.23],["Libreville","LBV",0.46,9.41],["Kinshasa","FIH",-4.39,15.44],["Lagos","LOS",6.58,3.32],["Cotonou","COO",6.36,2.38],["Lomé","LFW",6.17,1.25],["Bamako","BKO",12.53,-7.95],["Marrakech","RAK",31.61,-8.04],["Le Caire","CAI",30.12,31.41],["Addis-Abeba","ADD",8.98,38.8],["Nairobi","NBO",-1.32,36.93],["Johannesburg","JNB",-26.14,28.25],["Le Cap","CPT",-33.97,18.6],["Antananarivo","TNR",-18.8,47.48],["Maurice","MRU",-20.43,57.68],["La Réunion","RUN",-20.89,55.51],["Istanbul","IST",41.26,28.74],["Athènes","ATH",37.94,23.94],["Doha","DOH",25.27,51.61],["Delhi","DEL",28.56,77.1],["Mumbai","BOM",19.09,72.87],["Pékin","BJS",40.08,116.58],["Shanghai","SHA",31.14,121.81],["Hong Kong","HKG",22.31,113.92],["Séoul","SEL",37.46,126.44],["Singapour","SIN",1.36,103.99],["Bali","DPS",-8.75,115.17],["Hanoï","HAN",21.22,105.81],["Hô Chi Minh-Ville","SGN",10.82,106.66],["Sydney","SYD",-33.95,151.18],["Los Angeles","LAX",33.94,-118.41],["Miami","MIA",25.8,-80.29],["Toronto","YTO",43.68,-79.63],["Mexico","MEX",19.44,-99.07],["Cancún","CUN",21.04,-86.87],["São Paulo","SAO",-23.43,-46.47],["Rio de Janeiro","RIO",-22.81,-43.25],["Buenos Aires","BUE",-34.82,-58.54],["Bogota","BOG",4.7,-74.15],["Lima","LIM",-12.02,-77.11],["Pointe-à-Pitre","PTP",16.27,-61.53],["Fort-de-France","FDF",14.59,-61.0],["Punta Cana","PUJ",18.57,-68.36]];
+const C=[["Paris","PAR",48.86,2.35,"France"],["Lyon","LYS",45.73,5.08,"France"],["Marseille","MRS",43.44,5.22,"France"],["Nice","NCE",43.66,7.22,"France"],["Toulouse","TLS",43.63,1.37,"France"],["Bordeaux","BOD",44.83,-.72,"France"],["Nantes","NTE",47.16,-1.61,"France"],["Bruxelles","BRU",50.9,4.48,"Belgique"],["Genève","GVA",46.24,6.11,"Suisse"],["Londres","LON",51.47,-.45,"Royaume-Uni"],["Lisbonne","LIS",38.77,-9.13,"Portugal"],["Madrid","MAD",40.47,-3.56,"Espagne"],["Barcelone","BCN",41.3,2.08,"Espagne"],["Rome","ROM",41.8,12.25,"Italie"],["Berlin","BER",52.36,13.5,"Allemagne"],["Amsterdam","AMS",52.31,4.76,"Pays-Bas"],["Casablanca","CMN",33.37,-7.59,"Maroc"],["Tunis","TUN",36.85,10.23,"Tunisie"],["Alger","ALG",36.69,3.21,"Algérie"],["Dakar","DKR",14.67,-17.07,"Sénégal"],["Abidjan","ABJ",5.26,-3.93,"Côte d'Ivoire"],["Douala","DLA",4.01,9.72,"Cameroun"],["Montréal","YMQ",45.47,-73.74,"Canada"],["New York","NYC",40.64,-73.78,"États-Unis"],["Dubaï","DXB",25.25,55.36,"Émirats arabes unis"],["Bangkok","BKK",13.69,100.75,"Thaïlande"],["Yaoundé","YAO",3.72,11.55,"Cameroun"],["Tokyo","TYO",35.55,139.78,"Japon"],["Osaka","OSA",34.43,135.23,"Japon"],["Libreville","LBV",0.46,9.41,"Gabon"],["Kinshasa","FIH",-4.39,15.44,"RD Congo"],["Lagos","LOS",6.58,3.32,"Nigeria"],["Cotonou","COO",6.36,2.38,"Bénin"],["Lomé","LFW",6.17,1.25,"Togo"],["Bamako","BKO",12.53,-7.95,"Mali"],["Marrakech","RAK",31.61,-8.04,"Maroc"],["Le Caire","CAI",30.12,31.41,"Égypte"],["Addis-Abeba","ADD",8.98,38.8,"Éthiopie"],["Nairobi","NBO",-1.32,36.93,"Kenya"],["Johannesburg","JNB",-26.14,28.25,"Afrique du Sud"],["Le Cap","CPT",-33.97,18.6,"Afrique du Sud"],["Antananarivo","TNR",-18.8,47.48,"Madagascar"],["Maurice","MRU",-20.43,57.68,"Maurice"],["La Réunion","RUN",-20.89,55.51,"France (La Réunion)"],["Istanbul","IST",41.26,28.74,"Turquie"],["Athènes","ATH",37.94,23.94,"Grèce"],["Doha","DOH",25.27,51.61,"Qatar"],["Delhi","DEL",28.56,77.1,"Inde"],["Mumbai","BOM",19.09,72.87,"Inde"],["Pékin","BJS",40.08,116.58,"Chine"],["Shanghai","SHA",31.14,121.81,"Chine"],["Hong Kong","HKG",22.31,113.92,"Chine (Hong Kong)"],["Séoul","SEL",37.46,126.44,"Corée du Sud"],["Singapour","SIN",1.36,103.99,"Singapour"],["Bali","DPS",-8.75,115.17,"Indonésie"],["Hanoï","HAN",21.22,105.81,"Viêt Nam"],["Hô Chi Minh-Ville","SGN",10.82,106.66,"Viêt Nam"],["Sydney","SYD",-33.95,151.18,"Australie"],["Los Angeles","LAX",33.94,-118.41,"États-Unis"],["Miami","MIA",25.8,-80.29,"États-Unis"],["Toronto","YTO",43.68,-79.63,"Canada"],["Mexico","MEX",19.44,-99.07,"Mexique"],["Cancún","CUN",21.04,-86.87,"Mexique"],["São Paulo","SAO",-23.43,-46.47,"Brésil"],["Rio de Janeiro","RIO",-22.81,-43.25,"Brésil"],["Buenos Aires","BUE",-34.82,-58.54,"Argentine"],["Bogota","BOG",4.7,-74.15,"Colombie"],["Lima","LIM",-12.02,-77.11,"Pérou"],["Pointe-à-Pitre","PTP",16.27,-61.53,"France (Guadeloupe)"],["Fort-de-France","FDF",14.59,-61.0,"France (Martinique)"],["Punta Cana","PUJ",18.57,-68.36,"Rép. dominicaine"]];
 const DEMO_AIR=[["Air Lumen","AL","#1e63e9"],["Nordwing","NW","#0f7a4a"],["Azura Jet","AZ","#7a3fd1"],["Volta Air","VA","#d23a6b"],["Cielo","CI","#e08a00"],["Atlas Sky","AS","#0e7490"]];
 const AIRN={AF:"Air France",TO:"Transavia",U2:"easyJet",FR:"Ryanair",VY:"Vueling",TP:"TAP Air Portugal",IB:"Iberia",KL:"KLM",LH:"Lufthansa",SN:"Brussels Airlines",AT:"Royal Air Maroc",TU:"Tunisair",AH:"Air Algérie",SS:"Corsair",EK:"Emirates",TK:"Turkish Airlines",LX:"Swiss",BA:"British Airways",AZ:"ITA Airways",HF:"Air Côte d'Ivoire",QC:"Camair-Co",ET:"Ethiopian Airlines",AC:"Air Canada",DL:"Delta",HC:"Air Sénégal",V7:"Volotea",W6:"Wizz Air",TB:"TUI fly",QR:"Qatar Airways",TG:"Thai Airways",EY:"Etihad",XK:"Air Corsica",UX:"Air Europa",A3:"Aegean",OS:"Austrian",SK:"SAS",LG:"Luxair",PC:"Pegasus",BJ:"Nouvelair",AA:"American Airlines",UA:"United",B6:"JetBlue",TS:"Air Transat",DY:"Norwegian",EW:"Eurowings",MS:"EgyptAir",KQ:"Kenya Airways",WB:"RwandAir",SV:"Saudia",FZ:"flydubai",G9:"Air Arabia",WK:"Edelweiss",EI:"Aer Lingus",LS:"Jet2"};
 const COLS=["#1e63e9","#0f7a4a","#7a3fd1","#d23a6b","#e08a00","#0e7490","#b4441c","#3b5bdb"];
@@ -228,7 +228,6 @@ const MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","o
 const WD=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const st={sort:"price",ret:true,flights:[]};
 let DATA=null;
-$("cities").innerHTML=C.map(c=>`<option value="${c[0]} (${c[1]})">`).join("");
 
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -241,13 +240,17 @@ const clock=m=>{m=((m%1440)+1440)%1440;return `${pad(Math.floor(m/60))}:${pad(m%
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%2147483646+1};
 const rng=seed=>{let s=seed;return ()=>(s=s*16807%2147483647)/2147483647};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label=c=>`${c[0]}, ${c[4]} (${c[1]})`;
+$("cities").innerHTML=C.map(c=>`<option value="${esc(label(c))}">`).join("");
 const name=code=>(C.find(c=>c[1]===code)||[code])[0];
+const norm=v=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const airline=code=>[AIRN[code]||code||"Compagnie",code||"?",COLS[hash(code||"?")%COLS.length]];
 
 function city(v){
-  v=v.trim().toLowerCase();
+  v=norm(v);if(!v)return null;
   const code=(v.match(/\(([a-z]{3})\)/)||[])[1];
-  return C.find(c=>code?c[1].toLowerCase()===code:c[0].toLowerCase()===v||c[1].toLowerCase()===v)||C.find(c=>c[0].toLowerCase().startsWith(v))||null;
+  if(code)return C.find(c=>c[1].toLowerCase()===code)||null;
+  return C.find(c=>norm(c[0])===v||c[1].toLowerCase()===v)||C.find(c=>norm(c[0]).startsWith(v))||C.find(c=>norm(c[4]).startsWith(v))||null;
 }
 function dist(a,b){
   const r=Math.PI/180,dl=(b[2]-a[2])*r,dg=(b[3]-a[3])*r;
@@ -289,7 +292,7 @@ function trip(){
 function empty(msg){$("list").innerHTML=`<div class="empty">${msg}</div>`;$("count").textContent="";["sPrice","sTime","sBest"].forEach(i=>$(i).textContent="—")}
 function search(){
   const t=trip();st.t=t;
-  if(!t.ok){$("bars").innerHTML="";$("calBest").textContent="";empty("Choisissez deux villes différentes dans la liste (par exemple « Paris (PAR) » et « Dakar (DKR) »).");return}
+  if(!t.ok){$("bars").innerHTML="";$("calBest").textContent="";empty("Choisissez deux villes différentes dans la liste (par exemple « Paris » et « Douala »). Vous pouvez aussi taper un pays : « Cameroun », « Japon »….");return}
   $("alertTxt").textContent=`Recevez un email dès que le prix ${t.a[0]} → ${t.b[0]} baisse.`;
   if(!hasRoute(t.a,t.b)){
     $("bars").innerHTML="";$("calBest").textContent="";
