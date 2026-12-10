@@ -44,6 +44,7 @@ async function prix(origin, destination, month) {
 
 const routes = {};
 let total = 0, erreurs = 0;
+const vides = [];
 for (const [a, b] of PAIRES) {
   for (const [o, d] of [[a, b], [b, a]]) {
     const vus = new Set(), lignes = [];
@@ -64,6 +65,7 @@ for (const [a, b] of PAIRES) {
       }
       await pause(250);
     }
+    if (!lignes.length) vides.push(`${o}-${d}`);
     if (lignes.length) {
       lignes.sort((x, y) => x[0].localeCompare(y[0]) || x[2] - y[2]);
       routes[`${o}-${d}`] = lignes;
@@ -74,5 +76,6 @@ for (const [a, b] of PAIRES) {
 
 await mkdir("data", { recursive: true });
 await writeFile("data/prix.json", JSON.stringify({ updated: new Date().toISOString(), currency: "eur", routes }));
+if (vides.length) console.log(`Sans prix : ${vides.join(" ")}`);
 console.log(`${Object.keys(routes).length} trajets, ${total} vols, ${erreurs} erreurs`);
 if (!total) { console.error("Aucun prix récupéré."); process.exit(1); }
